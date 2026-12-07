@@ -169,7 +169,7 @@ export const TERMS: LegalDoc = {
       heading: "2. Trials, plans, fees and offers",
       body: [
         [
-          "Free trials (for example the 15-day MotoCore Recon-Lite trial) let you evaluate the Services. At the end of a trial, continued use requires a paid plan. Data in a trial account that does not convert may be deleted after the trial ends.",
+          "Free trials let you evaluate the Services. At the end of a trial, continued use requires a paid plan. Data in a trial account that does not convert may be deleted after the trial ends.",
           "Fees, plan features (for example Parts Lite or Parts Pro) and billing periods are those in your quotation, order form or invoice. Fees are payable in advance, are exclusive of applicable taxes (including VAT), and are non-refundable except where these Terms or the law say otherwise.",
           "Launch offers and discounts apply only as stated when they are offered, may be limited in number or time, and may be changed or withdrawn for new sign-ups at any time. An offer you have already accepted is honoured for the period stated.",
           "We may suspend the Services if an invoice remains unpaid for more than 15 days after we notify you.",
