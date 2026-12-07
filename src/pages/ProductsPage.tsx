@@ -68,7 +68,7 @@ export default function ProductsPage({ lang, hub }: { lang: Lang; hub: { eyebrow
         </div>
       </section>
 
-      <Contact />
+      <Contact lang={lang} />
     </div>
   );
 }

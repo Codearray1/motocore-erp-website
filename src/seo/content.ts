@@ -192,7 +192,7 @@ const bikeEn: PageContent = {
   product: "MotoCore Bike",
   title: "Bike Showroom Management Software in Nepal | MotoCore Bike",
   description:
-    "MotoCore Bike is a showroom management system for motorcycle, scooter and EV dealers in Nepal: inquiries, bookings, VIN stock, delivery, namsari and collections.",
+    "MotoCore Bike: showroom management software for motorcycle, scooter and EV dealers in Nepal. Inquiries, bookings, VIN stock, delivery, namsari, collections.",
   eyebrow: "MotoCore Bike · showroom management system for two-wheeler dealers",
   h1: "Bike showroom management software for motorcycle, scooter and EV dealers",
   intro:
@@ -348,7 +348,7 @@ const partsEn: PageContent = {
   product: "MotoCore Parts",
   title: "Spare Parts Inventory Software in Nepal | MotoCore Parts",
   description:
-    "MotoCore Parts (Lite and Pro): spare parts inventory and procurement for automotive dealers and distributors — multi-warehouse stock, reorder levels, POs, GRN, barcode.",
+    "MotoCore Parts (Lite and Pro): spare parts inventory for auto dealers and distributors. Multi-warehouse stock, reorder levels, POs, GRN and barcodes.",
   eyebrow: "MotoCore Parts · Lite and Pro",
   h1: "Spare parts inventory software for automotive dealers and distributors",
   intro:
@@ -418,7 +418,7 @@ const workshopEn: PageContent = {
   product: "MotoCore Workshop",
   title: "Workshop Management Software in Nepal | MotoCore Workshop",
   description:
-    "MotoCore Workshop: workshop management software for vehicle service centres — job cards, technician scheduling, labour and service tracking, linked to parts inventory.",
+    "MotoCore Workshop: software for vehicle service centres. Job cards, technician scheduling, labour and service tracking, linked to parts inventory.",
   eyebrow: "MotoCore Workshop",
   h1: "Workshop management software for vehicle service centres",
   intro:
@@ -482,7 +482,7 @@ const reconEn: PageContent = {
   slug: "used-vehicle-reconditioning-software",
   lang: "en",
   product: "MotoCore Recon-Lite",
-  title: "Used Vehicle & Recondition Software in Nepal | MotoCore Recon-Lite",
+  title: "Used Vehicle & Recondition Software in Nepal | MotoCore",
   description:
     "MotoCore Recon-Lite: used vehicle dealer software for valuation, acquisition tracking, reconditioning, stock and profit per vehicle. 15-day free trial.",
   eyebrow: "MotoCore Recon-Lite",

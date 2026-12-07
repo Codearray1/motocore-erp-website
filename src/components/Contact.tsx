@@ -2,7 +2,13 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 
-export default function Contact() {
+const HEADING = {
+  en: { eyebrow: "GET IN TOUCH", title: "Contact MotoCore ERP", intro: "Questions about MotoCore, a demo or the early launch offer? Reach our team in Lalitpur directly." },
+  ne: { eyebrow: "सम्पर्क गर्नुहोस्", title: "MotoCore ERP लाई सम्पर्क गर्नुहोस्", intro: "MotoCore, डेमो वा प्रारम्भिक लन्च अफरबारे प्रश्न छ? ललितपुरस्थित हाम्रो टोलीलाई सिधै सम्पर्क गर्नुहोस्।" },
+};
+
+export default function Contact({ lang = "en" }: { lang?: "en" | "ne" }) {
+  const h = HEADING[lang];
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -77,15 +83,15 @@ export default function Contact() {
           <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
             <div className="space-y-6 text-left">
               <span className="text-xs font-bold font-display tracking-widest text-brand-red uppercase">
-                GET IN TOUCH
+                {h.eyebrow}
               </span>
               <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight font-display text-[var(--text)]">
-                Contact MotoCore ERP
+                {h.title}
               </h2>
               <div className="h-1 w-16 bg-brand-red rounded"></div>
               
               <p className="text-sm md:text-base text-[var(--text)] opacity-70 leading-relaxed max-w-sm">
-                Questions about MotoCore, a demo or the early launch offer? Reach our team in Lalitpur directly.
+                {h.intro}
               </p>
             </div>
 
