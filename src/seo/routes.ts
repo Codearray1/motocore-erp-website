@@ -78,12 +78,18 @@ export const ROUTES: RouteDef[] = [
     lang: "en",
     kind: "post",
     post,
-    title: `${post.title} | MotoCore Blog`,
+    title: postTitle(post.title),
     description: post.description,
     alternates: null,
     lastmod: post.updated ?? post.date,
   })),
 ];
+
+/** A post's <title>: the brand suffix only while the whole title stays within ~60 characters (longer ones get cut in search results). */
+function postTitle(title: string): string {
+  for (const suffix of [" | MotoCore Blog", " | MotoCore"]) if (title.length + suffix.length <= 60) return title + suffix;
+  return title;
+}
 
 /** The route for a browser path ("/x/" and "/x" are the same page; unknown paths fall back to the English home). */
 export function findRoute(pathname: string): RouteDef {

@@ -218,7 +218,7 @@ export default function ProductPage({ page }: { page: PageContent }) {
         </div>
       </section>
 
-      <Contact />
+      <Contact lang={page.lang} />
     </div>
   );
 }
