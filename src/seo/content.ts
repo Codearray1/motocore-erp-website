@@ -666,6 +666,16 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   { q: "Is MotoCore accounting or IRD billing software?", a: "MotoCore manages sales, stock, workshops, collections and receivables for automobile businesses. It is not a statutory accounting ledger or IRD-approved billing software, so keep using your accountant's system for the books and VAT returns." },
 ];
 
+/** The same questions as HOME_FAQ, in Nepali (shown and published as FAQPage data on /ne). */
+export const HOME_FAQ_NE: { q: string; a: string }[] = [
+  { q: "MotoCore भनेको के हो?", a: "MotoCore नेपालमै बनेको सबै-एकै-ठाउँ अटोमोबाइल व्यवस्थापन सफ्टवेयर (अटोमोबाइल ERP) हो। यसमा MotoCore Bike बाट शोरूम व्यवस्थापन, MotoCore Parts बाट पार्टपुर्जा स्टक, MotoCore Workshop बाट वर्कसप व्यवस्थापन र MotoCore Recon-Lite बाट पुरानो सवारी कारोबार समेटिन्छ। MotoCore Car छिट्टै आउँदैछ।" },
+  { q: "नेपालका बाइक डिलरका लागि कस्तो शोरूम व्यवस्थापन प्रणाली उत्तम हुन्छ?", a: "नेपाली शोरूमको काम गर्ने तरिकाअनुसार बनेको प्रणाली खोज्नुहोस्: सोधपुछ र फलोअप, रसिदसहित बुकिङ, VIN अनुसार स्टक, नामसारी ट्र्याकिङ, फाइनान्सर प्राप्य, स्वीकृत छुट र मोबाइल एप। MotoCore Bike ठ्याक्कै यही प्रवाहका लागि बनेको हो। आफ्नो शोरूमलाई ध्यानमा राखेर हेर्न निःशुल्क डेमो बुक गर्नुहोस्।" },
+  { q: "सर्भिस सेन्टरका लागि वर्कसप व्यवस्थापन सफ्टवेयर छ?", a: "छ। MotoCore Workshop ले जब कार्ड, निरीक्षण, समस्या पहिचान, अनुमानित खर्च र ग्राहक स्वीकृति, प्राविधिक र बे, पार्टपुर्जा माग र बिलिङ तयारी सम्हाल्छ, र यो तपाईंको पार्टपुर्जा स्टकसँग जोडिएको हुन्छ।" },
+  { q: "MotoCore Parts Lite र Parts Pro मा के फरक छ?", a: "Parts Lite ले धेरै गोदामभरि दैनिक पार्टपुर्जा स्टक, खरिद र काउन्टर बिक्री समेट्छ। Parts Pro ले बारकोड स्क्यानिङ, र Parts Pro ड्यासबोर्ड तथा स्टक इन्टेलिजेन्सजस्ता विश्लेषण थप्छ।" },
+  { q: "MotoCore क्लाउडमा चल्छ?", a: "चल्छ। MotoCore ब्राउजरमै चल्ने भएकाले कम्प्युटरमा केही इन्स्टल गर्नुपर्दैन, र MotoCore Bike को एन्ड्रोइड र आईओएस एप पनि छ। हरेक व्यवसायको डेटा अलग राखिन्छ।" },
+  { q: "MotoCore लेखा वा IRD बिलिङ सफ्टवेयर हो?", a: "MotoCore ले अटोमोबाइल व्यवसायको बिक्री, स्टक, वर्कसप, संकलन र प्राप्य व्यवस्थापन गर्छ। यो वैधानिक लेखा खाता वा IRD ले स्वीकृत गरेको बिलिङ सफ्टवेयर होइन, त्यसैले खाता र VAT रिटर्नका लागि आफ्नो लेखापालको प्रणाली नै प्रयोग गरिरहनुहोस्।" },
+];
+
 export const PRODUCTS_PAGE: Record<Lang, { title: string; description: string; eyebrow: string; h1: string; intro: string }> = {
   en: {
     title: "MotoCore Products | Automobile Management Software in Nepal",
