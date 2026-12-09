@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import Contact from "../components/Contact";
 import { PRODUCTS, SITE, type Lang } from "../seo/content";
 import { solutionHref } from "../seo/routes";
@@ -9,7 +9,7 @@ const UI = {
 };
 
 /** /products, /ne/products and the Nepali home (/ne): the MotoCore product line. */
-export default function ProductsPage({ lang, hub }: { lang: Lang; hub: { eyebrow: string; h1: string; intro: string } }) {
+export default function ProductsPage({ lang, hub, faq }: { lang: Lang; hub: { eyebrow: string; h1: string; intro: string }; faq?: { q: string; a: string }[] }) {
   const t = UI[lang];
   return (
     <div lang={lang}>
@@ -67,6 +67,25 @@ export default function ProductsPage({ lang, hub }: { lang: Lang; hub: { eyebrow
           <p className="mt-3 leading-relaxed text-[var(--text)]/75">{t.whyText}</p>
         </div>
       </section>
+
+      {faq && (
+        <section className="border-b border-[var(--border)] bg-[var(--bg-secondary)]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+            <h2 className="font-display text-2xl font-bold">बारम्बार सोधिने प्रश्न</h2>
+            <div className="mt-6 divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+              {faq.map((f) => (
+                <details key={f.q} className="group px-5 py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                    <h3 className="text-base">{f.q}</h3>
+                    <ChevronDown className="h-5 w-5 shrink-0 text-[var(--accent)] transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-[var(--text)]/75">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <Contact lang={lang} />
     </div>

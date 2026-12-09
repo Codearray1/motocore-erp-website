@@ -1,4 +1,4 @@
-import { HOME_FAQ, PRODUCTS, SITE, SOCIAL } from "./content";
+import { HOME_FAQ, HOME_FAQ_NE, PRODUCTS, SITE, SOCIAL } from "./content";
 import { absolute, solutionHref, type RouteDef } from "./routes";
 import { BLOG, POSTS } from "./blog";
 
@@ -85,6 +85,15 @@ export function headHtml(r: RouteDef): string {
       }),
     );
     if (r.path !== "/ne") tags.push(crumbs(r.hub?.h1 ?? "Products"));
+    else
+      tags.push(
+        ld({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          inLanguage: "ne",
+          mainEntity: HOME_FAQ_NE.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        }),
+      );
   }
   const p = r.page;
   if (r.kind === "product" && p) {

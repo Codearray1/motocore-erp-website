@@ -17,6 +17,7 @@ import LatestPosts from "./components/LatestPosts";
 import FeaturedBike from "./components/FeaturedBike";
 import AppShowcase from "./components/AppShowcase";
 import HomeFaq from "./components/HomeFaq";
+import { HOME_FAQ_NE } from "./seo/content";
 import { BlogArticle, BlogIndex } from "./pages/BlogPage";
 import type { RouteDef } from "./seo/routes";
 
@@ -83,7 +84,7 @@ export default function App({ route }: { route: RouteDef }) {
       {route.kind !== "home" ? (
         <main className="flex-grow mt-7">
           {route.kind === "product" && route.page && <ProductPage page={route.page} />}
-          {route.kind === "products" && route.hub && <ProductsPage lang={route.lang} hub={route.hub} />}
+          {route.kind === "products" && route.hub && <ProductsPage lang={route.lang} hub={route.hub} faq={route.path === "/ne" ? HOME_FAQ_NE : undefined} />}
           {route.kind === "legal" && route.legal && <LegalPage doc={route.legal} />}
           {route.kind === "blog" && <BlogIndex />}
           {route.kind === "post" && route.post && <BlogArticle post={route.post} />}

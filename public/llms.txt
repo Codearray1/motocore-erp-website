@@ -1,0 +1,31 @@
+# MotoCore ERP
+
+> MotoCore is all-in-one automobile management software built in Nepal by Code One Nepal Pvt. Ltd. (Sanepa, Lalitpur). It covers bike showroom management (MotoCore Bike), spare parts inventory (MotoCore Parts), workshop management (MotoCore Workshop) and used vehicle trading (MotoCore Recon-Lite). MotoCore Car is coming soon. It is not statutory accounting or IRD-approved billing software; it runs beside a business's accounting system.
+
+Contact: motocorenepal@gmail.com, +977-9863473651. Pages are available in English and Nepali (/ne).
+
+## Products
+- [MotoCore Bike: bike showroom management software](https://www.motocoreerp.com/bike-showroom-software): inquiries, bookings, VIN-wise stock, delivery, namsari tracking, collections, discounts with approval, Android and iOS apps.
+- [MotoCore Parts: spare parts inventory software](https://www.motocoreerp.com/spare-parts-inventory-software): multi-warehouse stock, reorder levels, purchase orders, GRN, barcodes (Lite and Pro).
+- [MotoCore Workshop: workshop management software](https://www.motocoreerp.com/workshop-management-software): job cards, technician scheduling, labour and service tracking, linked to parts stock.
+- [MotoCore Recon-Lite: used vehicle and reconditioning software](https://www.motocoreerp.com/used-vehicle-reconditioning-software): valuation, acquisition tracking, reconditioning cost, profit per vehicle.
+- [MotoCore Car: car showroom software (coming soon)](https://www.motocoreerp.com/car-showroom-software)
+- [All products](https://www.motocoreerp.com/products)
+
+## Guides
+- [Bike showroom software in Nepal: what to look for](https://www.motocoreerp.com/blog/bike-showroom-software-nepal-guide)
+- [Namsari tracking for bike showrooms in Nepal](https://www.motocoreerp.com/blog/namsari-tracking-bike-showroom-nepal)
+- [Financier receivables for bike dealers](https://www.motocoreerp.com/blog/bike-financier-receivables-nepal)
+- [Showroom software vs accounting software](https://www.motocoreerp.com/blog/showroom-software-vs-accounting-software-nepal)
+- [Workshop job cards: what to record](https://www.motocoreerp.com/blog/workshop-job-card-guide-nepal)
+- [Spare parts inventory: 7 habits that stop stock loss](https://www.motocoreerp.com/blog/spare-parts-inventory-tips)
+- [All guides](https://www.motocoreerp.com/blog)
+
+## Nepali
+- [नेपाली गृहपृष्ठ](https://www.motocoreerp.com/ne)
+- [बाइक शोरूम सफ्टवेयर](https://www.motocoreerp.com/ne/bike-showroom-software)
+
+## Company and policies
+- [Support](https://www.motocoreerp.com/support)
+- [Privacy policy](https://www.motocoreerp.com/privacy)
+- [Terms of service](https://www.motocoreerp.com/terms)
