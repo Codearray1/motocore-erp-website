@@ -84,6 +84,7 @@ export const SITE = {
   company: "Code One Nepal Pvt. Ltd.",
   phone: "+977-9863473651",
   phoneHref: "tel:+9779863473651",
+  whatsapp: "9779863473651", // wa.me format: country code + number, no plus
   email: "motocorenepal@gmail.com",
   locality: "Sanepa, Lalitpur",
   country: "NP",

@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2, MessageCircle } from "lucide-react";
+import { SITE } from "../seo/content";
 
 const HEADING = {
-  en: { eyebrow: "GET IN TOUCH", title: "Contact MotoCore ERP", intro: "Questions about MotoCore, a demo or the early launch offer? Reach our team in Lalitpur directly." },
-  ne: { eyebrow: "सम्पर्क गर्नुहोस्", title: "MotoCore ERP लाई सम्पर्क गर्नुहोस्", intro: "MotoCore, डेमो वा प्रारम्भिक लन्च अफरबारे प्रश्न छ? ललितपुरस्थित हाम्रो टोलीलाई सिधै सम्पर्क गर्नुहोस्।" },
+  en: { eyebrow: "GET IN TOUCH", title: "Contact MotoCore ERP", intro: "Questions about MotoCore, a demo or the early launch offer? Reach our team in Lalitpur directly.", waLabel: "Chat on WhatsApp", wa: "Hello MotoCore, I would like a demo." },
+  ne: { eyebrow: "सम्पर्क गर्नुहोस्", title: "MotoCore ERP लाई सम्पर्क गर्नुहोस्", intro: "MotoCore, डेमो वा प्रारम्भिक लन्च अफरबारे प्रश्न छ? ललितपुरस्थित हाम्रो टोलीलाई सिधै सम्पर्क गर्नुहोस्।", waLabel: "WhatsApp मा च्याट गर्नुहोस्", wa: "नमस्ते MotoCore, मलाई डेमो चाहिएको थियो।" },
 };
 
 export default function Contact({ lang = "en" }: { lang?: "en" | "ne" }) {
@@ -27,15 +28,15 @@ export default function Contact({ lang = "en" }: { lang?: "en" | "ne" }) {
   setErrorMess("");
   setIsLoading(true);
 
-  if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
-    setErrorMess("Please fill out all required fields (Name, Email, and Phone).");
+  if (!formData.name.trim() || !formData.phone.trim()) {
+    setErrorMess(lang === "ne" ? "कृपया नाम र फोन नम्बर भर्नुहोस्।" : "Please fill out your name and phone number.");
     setIsLoading(false);
     return;
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(formData.email)) {
-    setErrorMess("Please provide a valid business email address.");
+  if (formData.email.trim() && !emailRegex.test(formData.email)) {
+    setErrorMess("That email address does not look right. Fix it, or leave it empty.");
     setIsLoading(false);
     return;
   }
@@ -51,6 +52,8 @@ export default function Contact({ lang = "en" }: { lang?: "en" | "ne" }) {
         businessName: "Not provided",
         businessType: formData.companySize,
         formType: "contact",
+        // Where the visitor came from, so we know which page and search brought the lead
+        source: [window.location.pathname, document.referrer && `ref: ${document.referrer}`, window.location.search && `query: ${window.location.search}`].filter(Boolean).join(" | ").slice(0, 400),
       }),
     });
 
@@ -93,6 +96,15 @@ export default function Contact({ lang = "en" }: { lang?: "en" | "ne" }) {
               <p className="text-sm md:text-base text-[var(--text)] opacity-70 leading-relaxed max-w-sm">
                 {h.intro}
               </p>
+              <a
+                href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(h.wa)}`}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white hover:brightness-95"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                {h.waLabel}
+              </a>
             </div>
 
             {/* Direct Lines */}
@@ -191,11 +203,10 @@ export default function Contact({ lang = "en" }: { lang?: "en" | "ne" }) {
 
                     <div className="space-y-2">
                       <label htmlFor="contact-email" className="text-xs font-bold tracking-wider text-[var(--text)] opacity-75 uppercase">
-                        Business Email <span className="text-brand-red">*</span>
+                        {lang === "ne" ? "इमेल (ऐच्छिक)" : "Email (optional)"}
                       </label>
                       <input
                         type="email"
-                        required
                         id="contact-email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
