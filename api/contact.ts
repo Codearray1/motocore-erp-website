@@ -93,11 +93,14 @@ export default async function handler(
     const businessType = clip(body.businessType, 80);
     const formType = clip(body.formType, 40);
     const message = clip(body.message, 5000);
+    const source = clip(body.source, 400);
 
-    if (!name || !email || !phone) {
+    // Phone is the way dealers are reached; email is optional
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !phone || (email && !emailOk)) {
       return res.status(400).json({
         success: false,
-        message: "Name, email, and phone are required",
+        message: "Name and phone are required, and an email, if given, must be valid",
       });
     }
 
@@ -116,6 +119,7 @@ export default async function handler(
           businessName,
           businessType: businessType || companySize,
           message,
+          source,
         });
         storeSucceeded = true;
       } catch (storeError) {
@@ -127,6 +131,8 @@ export default async function handler(
     let emailSucceeded = false;
 
     try {
+      // The ERP lead endpoint takes an email; a phone-only lead is kept in the website admin and the team email
+      if (!email) throw new Error("no email: ERP sync skipped");
       await syncLeadToErp({
         formType,
         name,
@@ -154,7 +160,7 @@ export default async function handler(
       await transporter.sendMail({
         from: `"MotoCore ERP Website" <${process.env.GMAIL_USER}>`,
         to: "motocorenepal@gmail.com",
-        replyTo: email,
+        ...(email ? { replyTo: email } : {}),
         subject: `🚀 MotoCore Lead | ${name.replace(/[\r\n]/g, " ")} | ${
           businessType || companySize || "General"
         }`,
@@ -171,7 +177,7 @@ export default async function handler(
                 </tr>
                 <tr>
                   <td style="padding:12px; font-weight:bold; border-bottom:1px solid #eee;">Email</td>
-                  <td style="padding:12px; border-bottom:1px solid #eee;">${esc(email)}</td>
+                  <td style="padding:12px; border-bottom:1px solid #eee;">${esc(email || "Not given")}</td>
                 </tr>
                 <tr>
                   <td style="padding:12px; font-weight:bold; border-bottom:1px solid #eee;">Phone</td>
@@ -188,6 +194,10 @@ export default async function handler(
                 <tr>
                   <td style="padding:12px; font-weight:bold; border-bottom:1px solid #eee;">Form Type</td>
                   <td style="padding:12px; border-bottom:1px solid #eee;">${esc(formType || "contact")}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px; font-weight:bold; border-bottom:1px solid #eee;">Came from</td>
+                  <td style="padding:12px; border-bottom:1px solid #eee;">${esc(source || "Not recorded")}</td>
                 </tr>
                 <tr>
                   <td style="padding:12px; font-weight:bold; border-bottom:1px solid #eee;">Message</td>
@@ -207,7 +217,7 @@ export default async function handler(
       console.error("CONTACT EMAIL ERROR:", emailError);
     }
 
-    if (emailSucceeded) {
+    if (emailSucceeded && email) {
       try {
         const displayName =
           name === "Get Early Access Lead" ? "Valued Customer" : name;

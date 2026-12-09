@@ -34,6 +34,7 @@ export interface Lead {
   businessName: string;
   businessType: string;
   message: string;
+  source?: string; // page, referrer and query the visitor came from
 }
 
 export const LEAD_STATUSES: Lead["status"][] = ["new", "contacted", "closed"];

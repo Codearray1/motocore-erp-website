@@ -18,6 +18,7 @@ import FeaturedBike from "./components/FeaturedBike";
 import AppShowcase from "./components/AppShowcase";
 import HomeFaq from "./components/HomeFaq";
 import { HOME_FAQ_NE } from "./seo/content";
+import WhatsAppButton from "./components/WhatsAppButton";
 import { BlogArticle, BlogIndex } from "./pages/BlogPage";
 import type { RouteDef } from "./seo/routes";
 
@@ -137,6 +138,7 @@ export default function App({ route }: { route: RouteDef }) {
       {/* Interactive overlays & forms */}
       <EarlyAccessModal isOpen={isEarlyAccessOpen} onClose={handleCloseAllModals} />
       <DemoRequestModal isOpen={isDemoRequestOpen} onClose={handleCloseAllModals} />
+      <WhatsAppButton lang={route.lang} />
     </div>
   );
 }

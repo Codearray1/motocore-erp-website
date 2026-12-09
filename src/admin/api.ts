@@ -33,6 +33,7 @@ export interface Lead {
   businessName: string;
   businessType: string;
   message: string;
+  source?: string;
 }
 
 export interface PostSummary {

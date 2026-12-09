@@ -94,6 +94,9 @@ export function BlogArticle({ post }: { post: BlogPost }) {
               <a href="#contact" className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">
                 Book a free demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
+              <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hello MotoCore, I read "${post.title}" and would like a demo.`)}`} target="_blank" rel="noopener" className="inline-flex items-center rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95">
+                WhatsApp us
+              </a>
               <a href={SITE.phoneHref} className="inline-flex items-center rounded-lg border border-[var(--border)] px-4 py-2.5 text-sm font-semibold hover:border-[var(--accent)]">
                 Call {SITE.phone}
               </a>

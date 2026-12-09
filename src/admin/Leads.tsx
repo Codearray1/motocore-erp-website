@@ -21,7 +21,7 @@ const whatsapp = (phone: string) => {
 };
 
 function exportCsv(rows: Lead[]) {
-  const cols: (keyof Lead)[] = ["createdAt", "status", "formType", "name", "email", "phone", "businessName", "businessType", "message"];
+  const cols: (keyof Lead)[] = ["createdAt", "status", "formType", "name", "email", "phone", "businessName", "businessType", "source", "message"];
   // Prefix cells that a spreadsheet would treat as formulas
   const cell = (v: string) => `"${(/^[=+\-@]/.test(v) ? `'${v}` : v).replace(/"/g, '""')}"`;
   const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => cell(String(r[c] ?? ""))).join(","))].join("\n");
@@ -207,6 +207,7 @@ export default function Leads({ onNewCount, onSignedOut }: { onNewCount: (n: num
                               ["Phone", l.phone],
                               ["Business", l.businessName],
                               ["Business type", l.businessType],
+                              ["Came from", l.source],
                               ["Form", FORM_LABEL[l.formType] ?? l.formType],
                               ["Received", when(l.createdAt)],
                             ].map(([k, v]) => (
