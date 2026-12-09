@@ -484,7 +484,7 @@ const reconEn: PageContent = {
   product: "MotoCore Recon-Lite",
   title: "Used Vehicle & Recondition Software in Nepal | MotoCore",
   description:
-    "MotoCore Recon-Lite: used vehicle dealer software for valuation, acquisition tracking, reconditioning, stock and profit per vehicle. 15-day free trial.",
+    "MotoCore Recon-Lite: used vehicle dealer software for valuation, acquisition tracking, reconditioning, stock and profit per vehicle. Book a free demo.",
   eyebrow: "MotoCore Recon-Lite",
   h1: "Used vehicle and reconditioning software for pre-owned dealers",
   intro:
@@ -504,7 +504,7 @@ const reconEn: PageContent = {
     },
   ],
   faq: [
-    { q: "Is there a free trial?", a: "Yes. MotoCore Recon-Lite comes with a 15-day free trial." },
+    { q: "Is there a free trial?", a: "Yes. You can start a free trial of MotoCore Recon-Lite from the sign-up page." },
     { q: "Who is Recon-Lite for?", a: "Used vehicle and recondition dealers who buy, refurbish and resell vehicles." },
   ],
   app: { name: "MotoCore Recon-Lite", os: "Web", category: "BusinessApplication" },
@@ -516,7 +516,7 @@ const reconNe: PageContent = {
   product: "MotoCore Recon-Lite",
   title: "पुरानो सवारी र रिकन्डिसन सफ्टवेयर | MotoCore Recon-Lite",
   description:
-    "MotoCore Recon-Lite: पुरानो सवारी डिलरका लागि मूल्याङ्कन, खरिद ट्र्याकिङ, रिकन्डिसनिङ, स्टक र प्रति सवारी नाफा। १५ दिन निःशुल्क ट्रायल।",
+    "MotoCore Recon-Lite: पुरानो सवारी डिलरका लागि मूल्याङ्कन, खरिद ट्र्याकिङ, रिकन्डिसनिङ, स्टक र प्रति सवारी नाफा। निःशुल्क डेमो बुक गर्नुहोस्।",
   eyebrow: "MotoCore Recon-Lite",
   h1: "पुरानो सवारी डिलरका लागि रिकन्डिसन सफ्टवेयर",
   intro:
@@ -536,7 +536,7 @@ const reconNe: PageContent = {
     },
   ],
   faq: [
-    { q: "निःशुल्क ट्रायल छ?", a: "छ। MotoCore Recon-Lite मा १५ दिनको निःशुल्क ट्रायल छ।" },
+    { q: "निःशुल्क ट्रायल छ?", a: "छ। साइन अप पेजबाट MotoCore Recon-Lite को निःशुल्क ट्रायल सुरु गर्न सकिन्छ।" },
     { q: "Recon-Lite कसका लागि हो?", a: "पुराना सवारी किनेर, मर्मत गरेर पुनः बेच्ने डिलरका लागि।" },
   ],
   app: { name: "MotoCore Recon-Lite", os: "Web", category: "BusinessApplication" },
@@ -635,7 +635,7 @@ export const PRODUCTS: { key: string; slug: string | null; name: string; soon?: 
     key: "recon",
     slug: "used-vehicle-reconditioning-software",
     name: "MotoCore Recon-Lite",
-    tag: { en: "Used vehicles · 15-day trial", ne: "पुराना सवारी · १५ दिन ट्रायल" },
+    tag: { en: "Used vehicles", ne: "पुराना सवारी" },
     text: { en: "Valuation, acquisition, reconditioning cost and profit per used vehicle.", ne: "पुराना सवारीको मूल्याङ्कन, खरिद, मर्मत लागत र प्रति सवारी नाफा।" },
   },
   {
